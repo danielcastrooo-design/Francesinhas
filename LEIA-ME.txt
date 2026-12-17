@@ -1,0 +1,26 @@
+FRANCESINHAS (PWA) - COMO PÔR A FUNCIONAR
+
+1. Supabase
+   - Cria um projeto em supabase.com.
+   - No SQL Editor, executa o ficheiro schema-supabase.sql.
+   - Em Edge Functions, cria a função "casas" com o código de casas-google-function.ts.
+   - Guarda a chave da Google como segredo com o nome GOOGLE_PLACES_KEY.
+   - Se o projeto só tem chaves "publishable" (sb_publishable_...), desativa a verificação de JWT
+     nesta função (o Supabase só a verifica com as chaves antigas). A função fica então acessível
+     a quem tiver o endereço, por isso define limites diários de utilização na API da Google.
+   - Em Authentication, decide se exiges confirmação de email (recomendado).
+
+2. Configurar a app
+   - Abre config.js e coloca o URL do projeto e a chave pública ("publishable" ou "anon", em Project Settings > API Keys).
+
+3. Alojar (a PWA só instala com HTTPS)
+   - Carrega esta pasta para um alojamento estático, por exemplo Netlify, Vercel ou GitHub Pages.
+   - Em Supabase > Authentication > URL Configuration, indica o endereço onde a app ficou.
+
+4. Instalar no telemóvel
+   - Abre o endereço no navegador do telemóvel e usa a opção de adicionar ao ecrã principal
+     (iPhone: Safari > Partilhar; Android: Chrome > menu > Instalar app).
+
+5. Antes de convidar amigos
+   - Define um limite de gastos na conta Google Cloud.
+   - Confirma os preços atuais da API Places e os termos de uso dos dados.
